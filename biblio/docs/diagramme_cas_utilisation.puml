@@ -1,0 +1,26 @@
+@startuml
+title BiblioApp (.NET 8) — Diagramme de Cas d'Utilisation
+
+left to right direction
+actor "Bibliothécaire" as Admin
+
+rectangle "BiblioApp .NET" {
+    usecase "S'authentifier" as UC1
+    usecase "Consulter le tableau de bord" as UC2
+    usecase "Gérer les livres\n(CRUD + Recherche)" as UC3
+    usecase "Gérer les membres\n(CRUD + Recherche)" as UC4
+    usecase "Enregistrer un emprunt" as UC5
+    usecase "Enregistrer un retour" as UC6
+    usecase "Filtrer les emprunts en retard" as UC7
+    usecase "Exporter les emprunts en CSV" as UC8
+}
+
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+Admin --> UC7
+Admin --> UC8
+@enduml

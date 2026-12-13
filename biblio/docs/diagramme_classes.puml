@@ -1,0 +1,97 @@
+@startuml
+title BiblioApp (.NET 8 C#) — Diagramme de Classes
+
+skinparam classAttributeIconSize 0
+
+package "Models" {
+    class Livre {
+        + int Id
+        + string Titre
+        + string Auteur
+        + string Isbn
+        + int Annee
+        + int Quantite
+    }
+    class Membre {
+        + int Id
+        + string Nom
+        + string Email
+        + string Telephone
+    }
+    class Emprunt {
+        + int Id
+        + int LivreId
+        + int MembreId
+        + DateTime DateEmprunt
+        + DateTime DateRetourPrevue
+        + DateTime? DateRetour
+        + bool EstRendu()
+        + bool EstEnRetard()
+    }
+    class Utilisateur {
+        + int Id
+        + string Login
+        + string MotDePasseHash
+    }
+    class EmpruntResume {
+        + int Id
+        + string Livre
+        + string Membre
+        + DateTime DateEmprunt
+        + DateTime DateRetourPrevue
+        + DateTime? DateRetour
+        + string Statut
+    }
+}
+
+package "Data" {
+    class BiblioDbContext
+    interface "IRepository<T>" as IRepository {
+        + FindById(int) : T?
+        + FindAll() : List<T>
+        + Save(T) : T
+        + Update(T) : void
+        + Delete(int) : void
+    }
+    class LivreRepository
+    class MembreRepository
+    class EmpruntRepository
+    class UtilisateurRepository
+}
+
+package "Services" {
+    class BiblioService {
+        + event Action? DataChanged
+        + Authentifier(string, string) : Utilisateur
+        + RechercherLivres(string) : List<Livre>
+        + RechercherMembres(string) : List<Membre>
+        + EmprunterLivre(int, int) : Emprunt
+        + RetournerLivre(int) : void
+        + ExporterEmpruntsCsvAsync(string, IProgress<int>?) : Task
+    }
+}
+
+package "Forms" {
+    class LoginForm
+    class MainForm
+    class DashboardControl
+    class LivresControl
+    class MembresControl
+    class EmpruntsControl
+}
+
+IRepository <|.. LivreRepository
+IRepository <|.. MembreRepository
+IRepository <|.. EmpruntRepository
+BiblioService --> LivreRepository
+BiblioService --> MembreRepository
+BiblioService --> EmpruntRepository
+BiblioService --> UtilisateurRepository
+BiblioService ..> EmpruntResume : projette les listes
+Livre "1" -- "0..*" Emprunt : concerne
+Membre "1" -- "0..*" Emprunt : effectue
+MainForm --> DashboardControl
+MainForm --> LivresControl
+MainForm --> MembresControl
+MainForm --> EmpruntsControl
+@enduml
